@@ -1,37 +1,43 @@
 {
-  "name": "cafofo-server",
-  "version": "1.0.0",
-  "description": "<p align=\"center\">   <picture>     <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/brand/cafofo-logo-dark.png\">     <img alt=\"cafofo\" src=\"docs/brand/cafofo-logo-light.png\" width=\"360\">   </picture> </p>",
-  "main": "index.js",
-  "directories": {
-    "doc": "docs"
-  },
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/piedro404/cafofo-server.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/piedro404/cafofo-server/issues"
-  },
-  "homepage": "https://github.com/piedro404/cafofo-server#readme",
-  "dependencies": {
-    "pino": "^10.4.0",
-    "ws": "^8.23.2",
-    "zod": "^4.6.7"
-  },
-  "devDependencies": {
-    "@types/node": "^26.6.12",
-    "@types/ws": "^8.18.2",
-    "pino-pretty": "^13.2.0",
-    "tsup": "^9.0.0",
-    "tsx": "^4.23.16",
-    "typescript": "^7.0.2"
-  }
+    "name": "cafofo-server",
+    "version": "0.1.0",
+    "private": true,
+    "description": "Cafofo server: open source, self-hosted pixel art virtual office",
+    "type": "module",
+    "license": "MIT",
+    "author": {
+        "name": "Pedro Henrique Martins Borges",
+        "email": "pedro.henrique.martins404@gmail.com",
+        "url": "https://github.com/piedro404"
+    },
+    "engines": {
+        "node": ">=22.9.0"
+    },
+    "scripts": {
+        "dev": "tsx watch --env-file-if-exists=.env src/index.ts | pino-pretty",
+        "build": "tsup src/index.ts --format esm --target node22 --clean",
+        "start": "node dist/index.js",
+        "typecheck": "tsc --noEmit"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/piedro404/cafofo-server.git"
+    },
+    "bugs": {
+        "url": "https://github.com/piedro404/cafofo-server/issues"
+    },
+    "homepage": "https://github.com/piedro404/cafofo-server#readme",
+    "dependencies": {
+        "pino": "^10.4.0",
+        "ws": "^8.23.2",
+        "zod": "^4.6.7"
+    },
+    "devDependencies": {
+        "@types/node": "^26.6.12",
+        "@types/ws": "^8.18.2",
+        "pino-pretty": "^13.2.0",
+        "tsup": "^9.0.0",
+        "tsx": "^4.23.16",
+        "typescript": "^7.0.2"
+    }
 }

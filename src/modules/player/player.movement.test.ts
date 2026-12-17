@@ -32,28 +32,28 @@ describe('nextPosition', () => {
     expect(result).toEqual({ x: 2, y: 3 });
   });
 
-  it('does not nextPosition outside the bounds when moving up', () => {
+  it('does not move outside the bounds when moving up', () => {
     const from = { x: 0, y: 0 };
     const direction = 'up';
     const result = nextPosition(from, direction, bounds);
     expect(result).toEqual({ x: 0, y: 0 });
   });
 
-  it('does not nextPosition outside the bounds when moving right', () => {
+  it('does not move outside the bounds when moving right', () => {
     const from = { x: 4, y: 2 };
     const direction = 'right';
     const result = nextPosition(from, direction, bounds);
     expect(result).toEqual({ x: 4, y: 2 });
   });
 
-  it('does not nextPosition outside the bounds when moving down', () => {
+  it('does not move outside the bounds when moving down', () => {
     const from = { x: 2, y: 4 };
     const direction = 'down';
     const result = nextPosition(from, direction, bounds);
     expect(result).toEqual({ x: 2, y: 4 });
   });
 
-  it('does not nextPosition outside the bounds when moving left', () => {
+  it('does not move outside the bounds when moving left', () => {
     const from = { x: 0, y: 2 };
     const direction = 'left';
     const result = nextPosition(from, direction, bounds);
@@ -65,7 +65,7 @@ describe('nextPosition', () => {
 
     const result = nextPosition(from, 'right', bounds);
 
-    expect(from).toEqual({ x: 2, y: 2 }); 
-    expect(result).not.toBe(from); 
+    expect(from).toEqual({ x: 2, y: 2 });
+    expect(result).not.toBe(from);
   });
 });

@@ -1,3 +1,5 @@
+// Client -> Server. Validated at runtime: never trust the client.
+
 import { z } from 'zod';
 import { Direction } from './direction';
 

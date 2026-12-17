@@ -37,6 +37,14 @@ export class Room {
     return player;
   }
 
+  turn(id: string, direction: Direction): Player | undefined {
+    const player = this.players.get(id);
+    if (!player) return undefined;
+
+    player.facing = direction;
+    return player;
+  }
+
   list(): Player[] {
     return Array.from(this.players.values());
   }

@@ -60,6 +60,19 @@ describe('Room', () => {
     expect(movedPlayer).toEqual({ id: 'p1', name: 'Pedro', x: 2, y: 0, facing: 'up' });
   });
 
+  it('turn changes the facing and keeps the position', () => {
+    room.join('p1', 'Pedro');
+    const turnedPlayer = room.turn('p1', 'left');
+
+    expect(turnedPlayer).toEqual({ id: 'p1', name: 'Pedro', x: 2, y: 2, facing: 'left' });
+  });
+
+  it('turn returns undefined for an unknown id', () => {
+    const turnedPlayer = room.turn('p2', 'left');
+
+    expect(turnedPlayer).toBeUndefined();
+  });
+
   it('list returns every player in the room', () => {
     room.join('p1', 'Pedro');
     room.join('p2', 'Alice');

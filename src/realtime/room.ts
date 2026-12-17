@@ -22,8 +22,8 @@ export class Room {
     return player;
   }
 
-  leave(id: string): void {
-    this.players.delete(id);
+  leave(id: string): boolean {
+    return this.players.delete(id);
   }
 
   move(id: string, direction: Direction): Player | undefined {
@@ -33,6 +33,7 @@ export class Room {
     const step = nextPosition({ x: player.x, y: player.y }, direction, this.bounds);
     player.x = step.x;
     player.y = step.y;
+    player.facing = direction;
     return player;
   }
 

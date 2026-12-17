@@ -15,7 +15,7 @@ describe('Room', () => {
     expect(room.list()).toHaveLength(1);
   });
 
-  it('joining with an id that is already in the room', () => {
+  it('replaces the player when the id is already in the room', () => {
     room.join('p1', 'Pedro');
     const player = room.join('p1', 'Alice');
 
@@ -23,17 +23,19 @@ describe('Room', () => {
     expect(room.list()).toHaveLength(1);
   });
 
-  it('removes a player from the room', () => {
+  it('removes a player from the room and returns true', () => {
     room.join('p1', 'Pedro');
-    room.leave('p1');
+    const left = room.leave('p1');
 
+    expect(left).toBe(true);
     expect(room.list()).toHaveLength(0);
   });
 
   it('leave returns false for an unknown id', () => {
     room.join('p1', 'Pedro');
-    room.leave('p2');
+    const left = room.leave('p2');
 
+    expect(left).toBe(false);
     expect(room.list()).toHaveLength(1);
   });
 
@@ -41,7 +43,7 @@ describe('Room', () => {
     room.join('p1', 'Pedro');
     const movedPlayer = room.move('p1', 'up');
 
-    expect(movedPlayer).toEqual({ id: 'p1', name: 'Pedro', x: 2, y: 1, facing: 'down' });
+    expect(movedPlayer).toEqual({ id: 'p1', name: 'Pedro', x: 2, y: 1, facing: 'up' });
   });
 
   it('returns undefined when moving an unknown player', () => {
@@ -51,12 +53,11 @@ describe('Room', () => {
   });
 
   it('moving against the edge keeps the position but changes facing', () => {
-    room.join('p1', 'Pedro');
-    room.move('p1', 'up');
-    room.move('p1', 'up');
-    const movedPlayer = room.move('p1', 'up');
+    const edgeRoom = new Room({ width: 5, height: 5 }, { x: 2, y: 0 });
+    edgeRoom.join('p1', 'Pedro');
+    const movedPlayer = edgeRoom.move('p1', 'up');
 
-    expect(movedPlayer).toEqual({ id: 'p1', name: 'Pedro', x: 2, y: 0, facing: 'down' });
+    expect(movedPlayer).toEqual({ id: 'p1', name: 'Pedro', x: 2, y: 0, facing: 'up' });
   });
 
   it('list returns every player in the room', () => {

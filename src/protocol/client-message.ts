@@ -14,8 +14,14 @@ export const MoveMessage = z.object({
   direction: Direction,
 });
 
-export const ClientMessage = z.discriminatedUnion('type', [HelloMessage, MoveMessage]);
+export const TurnMessage = z.object({
+  type: z.literal('turn'),
+  direction: Direction,
+});
+
+export const ClientMessage = z.discriminatedUnion('type', [HelloMessage, MoveMessage, TurnMessage]);
 
 export type HelloMessage = z.infer<typeof HelloMessage>;
 export type MoveMessage = z.infer<typeof MoveMessage>;
+export type TurnMessage = z.infer<typeof TurnMessage>;
 export type ClientMessage = z.infer<typeof ClientMessage>;

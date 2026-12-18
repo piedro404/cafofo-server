@@ -19,12 +19,9 @@ export const turnHandler: Handler<TurnMessage> = (ctx, message) => {
     return;
   }
 
-  ctx.transport.broadcast(
-    {
-      type: 'turn',
-      id: player.id,
-      facing: player.facing,
-    },
-    ctx.session.playerId,
-  );
+  ctx.transport.broadcast({
+    type: 'turn',
+    id: player.id,
+    facing: player.facing,
+  });
 };

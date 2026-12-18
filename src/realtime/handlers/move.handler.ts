@@ -19,14 +19,11 @@ export const moveHandler: Handler<MoveMessage> = (ctx, message) => {
     return;
   }
 
-  ctx.transport.broadcast(
-    {
-      type: 'move',
-      id: player.id,
-      x: player.x,
-      y: player.y,
-      facing: player.facing,
-    },
-    ctx.session.playerId,
-  );
+  ctx.transport.broadcast({
+    type: 'move',
+    id: player.id,
+    x: player.x,
+    y: player.y,
+    facing: player.facing,
+  });
 };

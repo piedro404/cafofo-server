@@ -48,4 +48,8 @@ export class Room {
   list(): Player[] {
     return Array.from(this.players.values());
   }
+
+  getPlayer(id: string): Player | undefined {
+    return this.players.get(id);
+  }
 }

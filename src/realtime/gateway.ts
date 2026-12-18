@@ -19,6 +19,7 @@ export function attachRealtime(server: Server, room: Room): void {
     socket.on('message', (raw) => {
       const message = parseClientMessage(raw);
       if (!message) {
+        transport.send(socket, { type: 'error', message: 'Invalid message.' });
         return;
       }
       if (!ctx.session.playerId && message.type !== 'hello') {

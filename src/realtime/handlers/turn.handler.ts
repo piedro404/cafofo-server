@@ -5,7 +5,7 @@ export const turnHandler: Handler<TurnMessage> = (ctx, message) => {
   if (!ctx.session.playerId) {
     ctx.transport.send(ctx.socket, {
       type: 'error',
-      message: 'You must be logged in to turn.',
+      message: 'Say hello first before sending a turn message.',
     });
     return;
   }

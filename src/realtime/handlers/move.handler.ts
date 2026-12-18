@@ -5,7 +5,7 @@ export const moveHandler: Handler<MoveMessage> = (ctx, message) => {
   if (!ctx.session.playerId) {
     ctx.transport.send(ctx.socket, {
       type: 'error',
-      message: 'You must be logged in to move.',
+      message: 'Say hello first before sending a move message.',
     });
     return;
   }

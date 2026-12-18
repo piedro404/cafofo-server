@@ -13,7 +13,7 @@ export function attachRealtime(server: Server, room: Room): void {
   const wss = new WebSocketServer({ server, path: '/ws', maxPayload: MAX_MESSAGE_BYTES });
   const transport = new Transport();
 
-  wss.on('connection', (socket, request) => {
+  wss.on('connection', (socket) => {
     const ctx: HandlerContext = { socket, session: { playerId: null }, room, transport };
 
     socket.on('message', (raw) => {
@@ -21,14 +21,20 @@ export function attachRealtime(server: Server, room: Room): void {
       if (!message) {
         return;
       }
+      if (!ctx.session.playerId && message.type !== 'hello') {
+        transport.send(socket, { type: 'error', message: 'Say hello first.' });
+        return;
+      }
       dispatch(ctx, message);
     });
 
     socket.on('close', () => {
-      if (ctx.session.playerId) {
-        room.leave(ctx.session.playerId);
-        transport.remove(ctx.session.playerId);
-        transport.broadcast({ type: 'leave', id: ctx.session.playerId });
+      const { playerId } = ctx.session;
+      if (!playerId) return;
+
+      transport.remove(playerId);
+      if (room.leave(playerId)) {
+        transport.broadcast({ type: 'leave', id: playerId });
       }
     });
 

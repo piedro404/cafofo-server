@@ -1,16 +1,33 @@
 import { describe, expect, it } from 'vitest';
+import { PROTOCOL_VERSION } from '@/protocol';
 import { parseClientMessage } from './parse';
 
 describe('parseClientMessage', () => {
-  it('should parse a valid JSON message', () => {
-    const message = '{"type": "hello", "playerId": "123"}';
-    const parsed = parseClientMessage(message);
-    expect(parsed).toEqual({ type: 'hello', playerId: '123' });
+  it('returns null for text that is not JSON', () => {
+    expect(parseClientMessage('not json')).toBeNull();
   });
 
-  it('should return null for invalid JSON', () => {
-    const message = '{"type": "hello", "playerId": "123"';
-    const parsed = parseClientMessage(message);
-    expect(parsed).toBeNull();
+  it('returns null for an unknown type', () => {
+    expect(parseClientMessage('{"type":"hacker"}')).toBeNull();
+  });
+
+  it('returns null for a move with an invalid direction', () => {
+    expect(parseClientMessage('{"type":"move","direction":"diagonal"}')).toBeNull();
+  });
+
+  it.each(['', '   '])('returns null for a hello with a blank name (%j)', (name) => {
+    const raw = JSON.stringify({ type: 'hello', version: PROTOCOL_VERSION, name });
+
+    expect(parseClientMessage(raw)).toBeNull();
+  });
+
+  it('returns a valid hello with the name trimmed', () => {
+    const raw = JSON.stringify({ type: 'hello', version: PROTOCOL_VERSION, name: '  Pedro  ' });
+
+    expect(parseClientMessage(raw)).toEqual({
+      type: 'hello',
+      version: PROTOCOL_VERSION,
+      name: 'Pedro',
+    });
   });
 });

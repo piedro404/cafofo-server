@@ -6,7 +6,8 @@ export function parseClientMessage(raw: RawData | string): ClientMessage | null 
   try {
     const message = typeof raw === 'string' ? raw : raw.toString();
 
-    return JSON.parse(message) as ClientMessage;
+    const result = ClientMessage.safeParse(JSON.parse(message));
+    return result.success ? result.data : null;
   } catch {
     return null;
   }
